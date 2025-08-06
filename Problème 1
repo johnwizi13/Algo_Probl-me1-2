@@ -1,0 +1,56 @@
+Variables :
+
+A, B : tableaux d’entiers
+
+somme : entier
+
+i, j : entier
+
+present : booléen
+
+Algorithme :
+
+DEBUT
+    somme ← 0
+
+    POUR chaque élément A[i] dans A FAIRE
+        present ← FAUX
+        POUR chaque élément B[j] dans B FAIRE
+            SI A[i] = B[j] ALORS
+                present ← VRAI
+                QUITTER la boucle interne
+            FINSI
+        FINPOUR
+        SI present = FAUX ALORS
+            somme ← somme + A[i]
+        FINSI
+    FINPOUR
+
+    POUR chaque élément B[i] dans B FAIRE
+        present ← FAUX
+        POUR chaque élément A[j] dans A FAIRE
+            SI B[i] = A[j] ALORS
+                present ← VRAI
+                QUITTER la boucle interne
+            FINSI
+        FINPOUR
+        SI present = FAUX ALORS
+            somme ← somme + B[i]
+        FINSI
+    FINPOUR
+
+    AFFICHER "Somme des éléments distincts : ", somme
+FIN
+    
+
+
+
+    //EXEMPLE AVEC LES DONNÉES DONNÉES :
+
+A = [3, 1, 7, 9]
+
+B = [2, 4, 1, 9, 3]
+
+Éléments distincts : 4, 7, 2
+
+Résultat : 13

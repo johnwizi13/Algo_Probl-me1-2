@@ -1,0 +1,76 @@
+//1-Procédure dot_product :
+
+PROCÉDURE dot_product(VAR v1 : TABLEAU, VAR v2 : TABLEAU, VAR ps : RÉEL)
+VARIABLE i : ENTIER
+DEBUT
+    ps ← 0
+    POUR i ← 0 JUSQU'A longueur(v1)-1 FAIRE
+        ps ← ps + (v1[i] * v2[i])
+    FINPOUR
+FINPROCÉDURE
+
+//2-Vérification de l’orthogonalité :
+
+ALGORITHME TestOrthogonalité
+
+VARIABLES :
+    v1, v2 : TABLEAU DE RÉELS
+    ps : RÉEL
+    n : ENTIER
+    i : ENTIER
+
+DEBUT
+    ECRIRE "Saisir le nombre de paires de vecteurs : "
+    LIRE n
+
+    POUR i ← 1 JUSQU'A n FAIRE
+        LIRE v1, v2   // lecture des deux vecteurs
+        APPELER dot_product(v1, v2, ps)
+
+        SI ps = 0 ALORS
+            ECRIRE "Les vecteurs ", i, " sont orthogonaux."
+        SINON
+            ECRIRE "Les vecteurs ", i, " ne sont pas orthogonaux."
+        FINSI
+    FINPOUR
+FIN
+
+//3-Version avec une Fonction dot_product :
+
+FONCTION dot_product(v1 : TABLEAU, v2 : TABLEAU) : RÉEL
+VARIABLE i : ENTIER
+VARIABLE somme : RÉEL
+DEBUT
+    somme ← 0
+    POUR i ← 0 JUSQU'A longueur(v1)-1 FAIRE
+        somme ← somme + (v1[i] * v2[i])
+    FINPOUR
+    RETOURNER somme
+FINFONCTION
+
+
+//ALGORITHME PRINCIPAL AVEC FONCTION :
+
+ALGORITHME TestOrthogonalité_Fonction
+
+VARIABLES :
+    v1, v2 : TABLEAU DE RÉELS
+    ps : RÉEL
+    n : ENTIER
+    i : ENTIER
+
+DEBUT
+    ECRIRE "Saisir le nombre de paires de vecteurs : "
+    LIRE n
+
+    POUR i ← 1 JUSQU'A n FAIRE
+        LIRE v1, v2
+        ps ← dot_product(v1, v2)
+
+        SI ps = 0 ALORS
+            ECRIRE "Les vecteurs ", i, " sont orthogonaux."
+        SINON
+            ECRIRE "Les vecteurs ", i, " ne sont pas orthogonaux."
+        FINSI
+    FINPOUR
+FIN
